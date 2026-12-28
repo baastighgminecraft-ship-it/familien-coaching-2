@@ -1,0 +1,246 @@
+@import 'tailwindcss';
+
+/*
+  Design tokens. Light ("bright mode") is the default: a warm, sunny cream
+  with crisp white cards, a deep espresso ink and an ember gradient of orange,
+  amber and rose. The dark theme swaps the same tokens to a warm near-black
+  with the original ember accents. Components read the tokens (never fixed
+  colours), so both themes stay consistent. The active theme is set on <html>
+  with data-theme="light" | "dark".
+*/
+@theme {
+  --font-sans: 'Figtree Variable', 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-bg: #fff8f2;
+  --color-surface: #ffffff;
+  --color-surface-2: #fff2e8;
+  --color-raised: #ffe7d6;
+  --color-line: rgb(92 48 22 / 0.1);
+  --color-line-strong: rgb(92 48 22 / 0.17);
+  --color-fg: #2b1a12;
+  --color-muted: #6b5548;
+  --color-faint: #7e695c;
+  --color-accent: #b23a0b;
+  --color-accent-2: #a04706;
+  --color-accent-3: #be123c;
+
+  --radius-control: 14px;
+  --radius-control-lg: 16px;
+  --radius-card: 24px;
+  --radius-card-sm: 18px;
+
+  --shadow-glow: 0 28px 70px -26px rgb(140 70 25 / 0.22), 0 8px 22px -14px rgb(140 70 25 / 0.1);
+
+  --animate-aurora-a: aurora-a 18s ease-in-out infinite alternate;
+  --animate-aurora-b: aurora-b 22s ease-in-out infinite alternate;
+  --animate-aurora-c: aurora-c 26s ease-in-out infinite alternate;
+
+  @keyframes aurora-a {
+    from { transform: translate3d(-10%, -6%, 0) scale(1); }
+    to { transform: translate3d(12%, 8%, 0) scale(1.15); }
+  }
+  @keyframes aurora-b {
+    from { transform: translate3d(8%, 6%, 0) scale(1.1); }
+    to { transform: translate3d(-14%, -4%, 0) scale(0.95); }
+  }
+  @keyframes aurora-c {
+    from { transform: translate3d(0, 10%, 0) scale(0.9); }
+    to { transform: translate3d(6%, -10%, 0) scale(1.2); }
+  }
+}
+
+/*
+  Theme-dependent effect tokens. The values below are for the default bright
+  mode; html[data-theme='dark'] swaps them to the dark equivalents.
+*/
+:root {
+  color-scheme: light;
+  --edge-highlight: rgb(255 255 255 / 0.9);
+  --edge-strong: rgb(92 48 22 / 0.22);
+  --edge-accent: rgb(194 65 12 / 0.42);
+  --edge-accent-2: rgb(180 83 9 / 0.42);
+  --edge-focus: rgb(194 65 12 / 0.7);
+  --cta-bg: linear-gradient(135deg, #ff7a2f 0%, #ffa52e 100%);
+  --cta-fg: #1f0e05;
+  --cta-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 12px 28px -12px rgb(230 100 20 / 0.55);
+  --popular-shadow: 0 34px 70px -34px rgb(230 100 20 / 0.45);
+  --nav-shadow: 0 12px 32px -18px rgb(120 60 20 / 0.28);
+  --hero-glow: radial-gradient(60% 50% at 50% 0%, rgb(255 158 80 / 0.3), transparent);
+  --aurora-1: radial-gradient(closest-side, rgb(255 138 76 / 0.36), transparent);
+  --aurora-2: radial-gradient(closest-side, rgb(255 99 132 / 0.22), transparent);
+  --aurora-3: radial-gradient(closest-side, rgb(255 196 92 / 0.42), transparent);
+  --grid-line: rgb(92 48 22 / 0.06);
+  --text-gradient: linear-gradient(100deg, #d9430a 0%, #e85512 45%, #cf6f04 100%);
+  --focus-ring: rgb(194 65 12 / 0.75);
+  --selection-bg: rgb(255 122 69 / 0.28);
+  --selection-fg: #2b1a12;
+  --logo-from: #f0661f;
+  --logo-to: #d98a04;
+  --noise-opacity: 0.03;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #0b0908;
+  --color-surface: #121010;
+  --color-surface-2: #191514;
+  --color-raised: #211b19;
+  --color-line: rgb(255 236 224 / 0.08);
+  --color-line-strong: rgb(255 236 224 / 0.14);
+  --color-fg: #f3ede8;
+  --color-muted: #a89e97;
+  --color-faint: #8f837b;
+  --color-accent: #ff7a45;
+  --color-accent-2: #ffb547;
+  --color-accent-3: #ff4d6d;
+  --shadow-glow: 0 30px 80px -20px rgb(0 0 0 / 0.7);
+  --edge-highlight: rgb(255 255 255 / 0.12);
+  --edge-strong: rgb(255 236 224 / 0.22);
+  --edge-accent: rgb(255 122 69 / 0.45);
+  --edge-accent-2: rgb(255 181 71 / 0.35);
+  --edge-focus: rgb(255 122 69 / 0.7);
+  --cta-bg: linear-gradient(180deg, #fbf6f2 0%, #f3ede8 100%);
+  --cta-fg: #0b0908;
+  --cta-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 8px 24px -12px rgb(255 255 255 / 0.5);
+  --popular-shadow: 0 40px 80px -40px rgb(255 122 69 / 0.35);
+  --nav-shadow: 0 10px 40px -20px rgb(0 0 0 / 0.8);
+  --hero-glow: radial-gradient(60% 50% at 50% 0%, rgb(255 122 69 / 0.22), transparent);
+  --aurora-1: radial-gradient(closest-side, rgb(255 122 69 / 0.42), transparent);
+  --aurora-2: radial-gradient(closest-side, rgb(255 77 109 / 0.3), transparent);
+  --aurora-3: radial-gradient(closest-side, rgb(255 181 71 / 0.28), transparent);
+  --grid-line: rgb(255 236 224 / 0.05);
+  --text-gradient: linear-gradient(100deg, #ffffff 0%, #ffd2bd 40%, #ffb547 100%);
+  --focus-ring: rgb(255 122 69 / 0.7);
+  --selection-bg: rgb(255 122 69 / 0.35);
+  --selection-fg: #ffffff;
+  --logo-from: #ff9a6b;
+  --logo-to: #ffc46b;
+  --noise-opacity: 0.035;
+}
+
+@layer base {
+  /* Every rounded rectangle is a squircle. True circles opt out with .round. */
+  *,
+  *::before,
+  *::after {
+    corner-shape: squircle;
+    border-color: var(--color-line);
+  }
+  .round,
+  .round::before,
+  .round::after {
+    corner-shape: round;
+  }
+
+  html {
+    background-color: var(--color-bg);
+    overscroll-behavior-y: none;
+    scroll-behavior: smooth;
+    scroll-padding-top: 92px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv11';
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-fg);
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/*
+  The depth edge, as in the Freebuff desktop app: no painted border, an inset
+  1px edge and a 2px highlight along the top so the surface reads as lit from
+  above. It is drawn on ::after so it sits over children that reach the edge.
+  The element must be positioned; change the edge with --depth-edge.
+*/
+@utility depth {
+  border-color: transparent;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow:
+      inset 0 0 0 1px var(--depth-edge, var(--color-line-strong)),
+      inset 0 2px 0 var(--depth-highlight, var(--edge-highlight));
+    transition: box-shadow 0.25s;
+  }
+}
+
+/* Frosted card that floats above a photo (hero chips, photo badges, meta pills). */
+@utility glass {
+  background-color: color-mix(in srgb, var(--color-surface) 90%, transparent);
+  box-shadow: var(--shadow-glow);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+@utility text-pretty {
+  text-wrap: pretty;
+}
+
+/* Soft noise, for a layer inside the hero and CTA backdrops. */
+@utility noise {
+  opacity: var(--noise-opacity);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* A fine grid that fades out towards the edges. */
+@utility grid-lines {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 100%);
+}
+
+/* Gradient text for a highlighted word. Token-driven so both themes read well. */
+@utility text-gradient {
+  background: var(--text-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (forced-colors: active) {
+  .text-gradient {
+    background: none;
+    color: CanvasText;
+  }
+}

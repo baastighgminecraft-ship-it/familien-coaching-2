@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fff8f2" />
+    <title>Impressum — Herzfaden</title>
+    <meta
+      name="description"
+      content="Impressum und Anbieterkennzeichnung von Herzfaden – Familiencoaching mit Fatima."
+    />
+    <script>
+      // Bright mode is the default. A stored choice wins, applied before first paint.
+      ;(function () {
+        try {
+          var theme = window.localStorage.getItem('herzfaden:theme') === 'dark' ? 'dark' : 'light'
+          document.documentElement.dataset.theme = theme
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b0908' : '#fff8f2')
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light'
+        }
+      })()
+    </script>
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+  </head>
+  <body>
+    <div id="root" data-page="impressum"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
