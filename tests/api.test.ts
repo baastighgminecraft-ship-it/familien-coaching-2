@@ -56,6 +56,7 @@ function validLead(overrides: Record<string, unknown> = {}) {
   return {
     name: 'Lena Muster',
     email: 'lena@example.de',
+    phone: '0151 23456789',
     topic: 'Erstgespräch',
     message: 'Hallo & Grüße – Ümlaute',
     locale: 'de',
@@ -72,20 +73,21 @@ function decodeBase64(value: string): string {
 }
 
 test('malformed public form input is rejected with JSON rather than a server error', async () => {
-  for (const route of ['/api/leads', '/api/subscribe']) {
-    for (const raw of ['null', '[]', '{}', '{', '{"email": {}}']) {
-      const response = await post(route, null, { raw })
-      expect(response.status).toBeGreaterThanOrEqual(400)
-      expect(response.status).toBeLessThan(500)
-      expect((await response.json()).error).toBeString()
-    }
+  for (const raw of ['null', '[]', '{}', '{', '{"email": {}}']) {
+    const response = await post('/api/leads', null, { raw })
+    expect(response.status).toBeGreaterThanOrEqual(400)
+    expect(response.status).toBeLessThan(500)
+    expect((await response.json()).error).toBeString()
   }
 })
 
-test('oversized requests and unknown API routes never fall through to HTML', async () => {
-  const oversized = await post('/api/subscribe', null, { raw: 'x'.repeat(20_000) })
+test('oversized requests, the removed legacy route and unknown API routes never fall through to HTML', async () => {
+  const oversized = await post('/api/leads', null, { raw: 'x'.repeat(20_000) })
   expect(oversized.status).toBe(413)
   expect((await oversized.json()).code).toBe('too_large')
+  const legacy = await post('/api/subscribe', { email: 'only@example.de' })
+  expect(legacy.status).toBe(404)
+  expect((await legacy.json()).code).toBe('not_found')
   const missing = await app.request('https://example.test/api/missing')
   expect(missing.status).toBe(404)
   expect((await missing.json()).error).toBeString()
@@ -122,6 +124,7 @@ test('valid lead is stored as a JSON file in leads/YYYY/MM via the GitHub Conten
   const lead = JSON.parse(decodeBase64(body.content)) as Record<string, unknown>
   expect(lead.name).toBe('Lena Muster')
   expect(lead.email).toBe('lena@example.de')
+  expect(lead.phone).toBe('0151 23456789')
   expect(lead.topic).toBe('Erstgespräch')
   expect(lead.message).toBe(message)
   expect(lead.locale).toBe('de')
@@ -162,18 +165,6 @@ test('required fields are validated with specific error codes', async () => {
   expect(calls).toHaveLength(0)
 })
 
-test('/api/subscribe still accepts an email-only request', async () => {
-  const calls = mockGitHub(201)
-  const response = await post('/api/subscribe', { email: 'only@example.de' })
-  expect(response.status).toBe(201)
-  expect(await response.json()).toEqual({ ok: true })
-  expect(calls).toHaveLength(1)
-  const body = JSON.parse(String(calls[0].init.body)) as { content: string }
-  const lead = JSON.parse(decodeBase64(body.content)) as Record<string, unknown>
-  expect(lead.email).toBe('only@example.de')
-  expect(lead.name).toBe('')
-})
-
 test('cross-origin requests are limited to the allowlist and carry CORS headers', async () => {
   const calls = mockGitHub(201)
   const blocked = await post('/api/leads', validLead(), { origin: 'https://evil.example' })
@@ -195,6 +186,21 @@ test('cross-origin requests are limited to the allowlist and carry CORS headers'
   expect(preflight.status).toBe(204)
   expect(preflight.headers.get('Access-Control-Allow-Origin')).toBe(ORIGIN)
   expect(preflight.headers.get('Access-Control-Allow-Headers')).toContain('Content-Type')
+
+  // Same-origin calls (the app served by the Worker itself) are allowed even
+  // when that origin is not in ALLOWED_ORIGINS.
+  const sameOriginOrigin = 'https://herzfaden-api.freebuff.site'
+  const sameOrigin = await app.request(
+    `${sameOriginOrigin}/api/leads`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: sameOriginOrigin, 'CF-Connecting-IP': nextIp() },
+      body: JSON.stringify(validLead()),
+    },
+    makeEnv(),
+  )
+  expect(sameOrigin.status).toBe(201)
+  expect(sameOrigin.headers.get('Access-Control-Allow-Origin')).toBe(sameOriginOrigin)
 })
 
 test('missing storage configuration and GitHub failures return clear errors', async () => {

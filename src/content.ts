@@ -343,7 +343,7 @@ const en = {
     messageLabel: 'Message (optional)',
     messagePlaceholder: 'One or two sentences are enough.',
     consent:
-      'I have read the privacy policy and agree that my details will be stored to handle my request.',
+      'I have read the privacy policy and acknowledge that my details will be stored to handle my request.',
     linksPrefix: 'More information:',
     privacyLabel: 'Privacy policy',
     termsLabel: 'Terms & withdrawal',
@@ -358,7 +358,7 @@ const en = {
     errors: {
       name: 'Please enter your name.',
       invalidEmail: 'Enter a valid email address.',
-      consent: 'Please confirm the privacy policy.',
+      consent: 'Please confirm that you have read the privacy policy.',
       message: 'Your message is too long (maximum 1000 characters).',
       rate: 'Too many requests. Please try again a little later.',
       storage: 'Your request could not be saved right now. Please try again or send an email.',
@@ -732,7 +732,7 @@ const de: Content = {
     messageLabel: 'Nachricht (optional)',
     messagePlaceholder: 'Ein bis zwei Sätze reichen.',
     consent:
-      'Ich habe die Datenschutzerklärung gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert werden.',
+      'Ich habe die Datenschutzerklärung gelesen und nehme zur Kenntnis, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert werden.',
     linksPrefix: 'Mehr dazu:',
     privacyLabel: 'Datenschutzerklärung',
     termsLabel: 'AGB & Widerruf',
@@ -747,7 +747,7 @@ const de: Content = {
     errors: {
       name: 'Bitte geben Sie Ihren Namen ein.',
       invalidEmail: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
-      consent: 'Bitte bestätigen Sie die Datenschutzerklärung.',
+      consent: 'Bitte bestätigen Sie die Kenntnisnahme der Datenschutzerklärung.',
       message: 'Ihre Nachricht ist zu lang (maximal 1000 Zeichen).',
       rate: 'Zu viele Anfragen. Bitte versuchen Sie es später noch einmal.',
       storage: 'Ihre Anfrage konnte gerade nicht gespeichert werden. Bitte versuchen Sie es erneut oder schreiben Sie eine E-Mail.',

@@ -42,6 +42,27 @@ export function Nav() {
         event.preventDefault()
         setOpen(false)
         menuButtonRef.current?.focus()
+        return
+      }
+      // Keep keyboard focus inside the open dialog (aria-modal semantics).
+      if (event.key !== 'Tab') return
+      const sheet = document.getElementById('mobile-menu')
+      if (!sheet) return
+      const focusable = Array.from(
+        sheet.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+      ).filter((element) => element.offsetParent !== null)
+      if (focusable.length === 0) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const active = document.activeElement
+      if (event.shiftKey) {
+        if (active === first || !sheet.contains(active)) {
+          event.preventDefault()
+          last.focus()
+        }
+      } else if (active === last) {
+        event.preventDefault()
+        first.focus()
       }
     }
     const desktop = window.matchMedia('(min-width: 1024px)')

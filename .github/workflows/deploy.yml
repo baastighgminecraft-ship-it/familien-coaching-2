@@ -25,6 +25,8 @@ jobs:
       - run: bun test tests
       - run: bunx vite build --base=/${{ github.event.repository.name }}/
       - run: node scripts/postbuild.mjs
+        env:
+          SITE_BASE: /${{ github.event.repository.name }}/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -72,10 +72,25 @@ kanonischen URLs für `familien-coaching-2` – bei einem weiteren Repo-Namen do
 anpassen.
 
 **Formular-Endpunkt (Freebuff Sites):** Der Worker wird mit `deploy.json` auf
-Freebuff Sites veröffentlicht. Nötig sind das Secret `GITHUB_TOKEN` (fein
-abgestuft genügt: Schreibzugriff auf `familien-coaching-leads` → Contents) und
-optional `GITHUB_LEADS_OWNER`, `GITHUB_LEADS_REPO`, `ALLOWED_ORIGINS`.
-Die Adresse des Endpunkts steht in `src/lib/links.ts` (`LEADS_ENDPOINT`).
+Freebuff Sites veröffentlicht. Nötig ist das Secret `GITHUB_TOKEN`; empfohlen
+ist ein fein abgestufter Token (Fine-grained PAT), der **nur** auf
+`familien-coaching-leads` beschränkt ist und dort `Contents: Read and write`
+darf. Der alte klassische Token mit `repo`-Zugriff sollte in Freebuff Sites →
+Secrets durch einen solchen ersetzt werden. Optional: `GITHUB_LEADS_OWNER`,
+`GITHUB_LEADS_REPO`, `ALLOWED_ORIGINS`. Die Preview-Umgebung braucht keinen
+gültigen Token. Die Adresse des Endpunkts steht in `src/lib/links.ts`
+(`LEADS_ENDPOINT`); mit `VITE_LEADS_ENDPOINT` lässt sich beim Build ein anderer
+Endpunkt setzen. Der Pages-Workflow setzt `SITE_BASE` für die kanonischen URLs
+aus dem Repository-Namen; lokal gilt `familien-coaching-2`.
+
+**Automatisches Löschen alter Anfragen:** Im privaten Repo
+`familien-coaching-leads` löscht der Workflow `.github/workflows/cleanup-leads.yml`
+jeden Montag Anfragen, die älter als 180 Tage sind (auch manuell startbar).
+Damit wird die Zusage aus der Datenschutzerklärung technisch abgesichert.
+
+**Alte Seite:** Das frühere Repo `familien-coaching` heißt jetzt
+`familien-coaching-archiv`; GitHub Pages ist dort deaktiviert, die alte URL
+`/familien-coaching/` liefert 404.
 
 ## Vor dem öffentlichen Teilen unbedingt erledigen
 

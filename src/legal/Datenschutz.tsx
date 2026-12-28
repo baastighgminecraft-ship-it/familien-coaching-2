@@ -94,6 +94,11 @@ export function Datenschutz() {
         Vertragsschluss, stützt sich die Verarbeitung auf das berechtigte Interesse an der Beantwortung Ihrer Anfrage
         (Art. 6 Abs. 1 lit. f DSGVO). Eine Nutzung Ihrer Daten für Werbung oder einen Newsletter findet nicht statt.
       </P>
+      <P>
+        Die Checkbox im Formular bestätigt die Kenntnisnahme dieser Datenschutzerklärung (Art. 13 DSGVO). Sie ist
+        keine Einwilligung im Sinne von Art. 6 Abs. 1 lit. a DSGVO; die Verarbeitung stützt sich auf die oben genannten
+        Rechtsgrundlagen.
+      </P>
       <H3>Missbrauchsschutz</H3>
       <P>
         Beim Absenden des Formulars werden Ihre IP-Adresse und ein Zeitstempel kurzzeitig verarbeitet, um automatisierte

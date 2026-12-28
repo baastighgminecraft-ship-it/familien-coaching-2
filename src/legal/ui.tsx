@@ -38,19 +38,6 @@ export function UL({ children, className }: { children: ReactNode; className?: s
   )
 }
 
-export function OL({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <ol
-      className={cx(
-        'mt-3 list-decimal space-y-2 pl-5 text-[15.5px] leading-[1.7] text-muted marker:font-medium marker:text-accent',
-        className,
-      )}
-    >
-      {children}
-    </ol>
-  )
-}
-
 export function B({ children }: { children: ReactNode }) {
   return <strong className="font-semibold text-fg">{children}</strong>
 }

@@ -39,7 +39,10 @@ const MAX_NAME = 80
 const MAX_EMAIL = 254
 const MAX_TOPIC = 60
 const MAX_MESSAGE = 1000
-const MIN_FILL_TIME_MS = 1200
+// People need at least a moment to fill in name, email and the checkbox, even
+// with autofill. Anything faster is treated as a bot; 400 ms avoids dropping
+// real submissions while still catching naive scripts.
+const MIN_FILL_TIME_MS = 400
 const RATE_LIMIT = 5
 const RATE_WINDOW_MS = 10 * 60 * 1000
 const RATE_RETRY_AFTER = '600'
@@ -149,7 +152,7 @@ async function readJsonObject(c: AppContext): Promise<Record<string, unknown> | 
   }
 }
 
-async function handleLead(c: AppContext, options: { requireName: boolean }): Promise<Response> {
+async function handleLead(c: AppContext): Promise<Response> {
   const origin = c.req.header('Origin')
   if (origin && !isAllowedOrigin(origin, c.env, c.req.url)) {
     return c.json({ error: 'This origin is not allowed.', code: 'forbidden_origin' }, 403)
@@ -169,7 +172,7 @@ async function handleLead(c: AppContext, options: { requireName: boolean }): Pro
   }
 
   const name = typeof body.name === 'string' ? body.name.trim() : ''
-  if ((options.requireName && name.length < 1) || name.length > MAX_NAME) {
+  if (name.length < 1 || name.length > MAX_NAME) {
     return c.json({ error: 'Enter your name (1 to 80 characters).', code: 'invalid_name' }, 400)
   }
 
@@ -246,10 +249,9 @@ app.options('/api/*', (c) => c.body(null, 204))
 app.get('/api/health', (c) => c.json({ ok: true }))
 
 // Contact form: stores the lead in the private GitHub repository.
-app.post('/api/leads', (c) => handleLead(c, { requireName: true }))
-
-// Older name of the endpoint; an email address alone is still enough here.
-app.post('/api/subscribe', (c) => handleLead(c, { requireName: false }))
+// If the storage backend changes, update the matching description in
+// src/legal/Datenschutz.tsx and README.md as well.
+app.post('/api/leads', (c) => handleLead(c))
 
 app.all('/api/*', (c) => c.json({ error: 'Not found.', code: 'not_found' }, 404))
 

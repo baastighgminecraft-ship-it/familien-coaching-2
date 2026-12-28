@@ -9,7 +9,10 @@ import { readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const base = '/familien-coaching-2/'
+// The GitHub Pages workflow passes SITE_BASE="/<repository-name>/". The local
+// default matches the current repository so a plain `bun run build` also
+// produces correct canonical URLs.
+const base = (process.env.SITE_BASE || '/familien-coaching-2/').replace(/\/?$/, '/')
 const legalPages = {
   impressum: {
     title: 'Impressum – Herzfaden',

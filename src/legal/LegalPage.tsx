@@ -25,14 +25,14 @@ const pageMeta: Record<LegalPageKind, PageMeta> = {
   impressum: {
     label: 'Impressum',
     heading: 'Impressum',
-    title: 'Impressum — Herzfaden',
+    title: 'Impressum – Herzfaden',
     description: 'Impressum und Anbieterkennzeichnung von Herzfaden – Familiencoaching mit Fatima.',
     Icon: Scale,
   },
   datenschutz: {
     label: 'Datenschutz',
     heading: 'Datenschutzerklärung',
-    title: 'Datenschutzerklärung — Herzfaden',
+    title: 'Datenschutzerklärung – Herzfaden',
     description:
       'Informationen zur Verarbeitung personenbezogener Daten bei Herzfaden – Familiencoaching mit Fatima.',
     Icon: ShieldCheck,
@@ -40,7 +40,7 @@ const pageMeta: Record<LegalPageKind, PageMeta> = {
   agb: {
     label: 'AGB',
     heading: 'Allgemeine Geschäftsbedingungen',
-    title: 'AGB & Widerrufsrecht — Herzfaden',
+    title: 'AGB & Widerrufsrecht – Herzfaden',
     description:
       'Allgemeine Geschäftsbedingungen und Widerrufsbelehrung von Herzfaden – Familiencoaching mit Fatima.',
     Icon: FileText,
@@ -48,7 +48,7 @@ const pageMeta: Record<LegalPageKind, PageMeta> = {
   cookies: {
     label: 'Cookie-Hinweis',
     heading: 'Cookie-Hinweis',
-    title: 'Cookie-Hinweis — Herzfaden',
+    title: 'Cookie-Hinweis – Herzfaden',
     description: 'Cookie-Hinweis von Herzfaden: keine Tracking-Cookies, nur notwendige lokale Einstellungen.',
     Icon: CookieIcon,
   },
