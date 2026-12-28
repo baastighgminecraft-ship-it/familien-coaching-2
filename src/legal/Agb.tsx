@@ -123,7 +123,8 @@ export function Agb() {
         <B>Widerrufsrecht.</B> Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu
         widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses. Um Ihr Widerrufsrecht
         auszuüben, müssen Sie uns ({legalConfig.brand} – Familiencoaching, {legalOwnerFullName()},{' '}
-        {legalConfig.street}, {legalConfig.city}, Telefon: {legalConfig.phone}, E-Mail: {legalConfig.email}) mittels
+        {legalConfig.street}, {legalConfig.city}
+        {legalConfig.phone ? `, Telefon: ${legalConfig.phone}` : ''}, E-Mail: {legalConfig.email}) mittels
         einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über Ihren Entschluss,
         diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden,
         das jedoch nicht vorgeschrieben ist. Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über
@@ -174,8 +175,12 @@ export function Agb() {
           {legalConfig.city}
           <br />
           E-Mail: {legalConfig.email}
-          <br />
-          Telefon: {legalConfig.phone}
+          {legalConfig.phone ? (
+            <>
+              <br />
+              Telefon: {legalConfig.phone}
+            </>
+          ) : null}
         </p>
         <p className="mt-4">
           Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über die Erbringung der folgenden

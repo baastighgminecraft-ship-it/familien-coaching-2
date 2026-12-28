@@ -86,8 +86,12 @@ export function ProviderBlock() {
     <Box>
       <ProviderAddress />
       <p className="mt-3 text-muted">
-        Telefon: {legalConfig.phone}
-        <br />
+        {legalConfig.phone ? (
+          <>
+            Telefon: {legalConfig.phone}
+            <br />
+          </>
+        ) : null}
         E-Mail: {legalConfig.email}
       </p>
     </Box>

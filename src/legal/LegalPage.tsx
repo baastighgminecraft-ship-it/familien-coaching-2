@@ -4,7 +4,7 @@ import { useEffect, type ComponentType } from 'react'
 import { Logo } from '../components/Logo'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { LanguageProvider } from '../i18n'
-import { hasOpenLegalPlaceholders, legalConfig } from '../legalConfig'
+import { hasOpenLegalPlaceholders, legalConfig, openLegalPlaceholders } from '../legalConfig'
 import { cx } from '../lib/cx'
 import { legalHref, type LegalPage as LegalPageKind } from '../lib/links'
 import { ThemeProvider } from '../theme'
@@ -185,6 +185,7 @@ function LegalView({ page }: { page: LegalPageKind }) {
 }
 
 function DraftNotice() {
+  const missing = openLegalPlaceholders()
   return (
     <div
       role="note"
@@ -193,10 +194,9 @@ function DraftNotice() {
       <p className="font-semibold">Wichtig: Pflichtangaben noch nicht vollständig</p>
       <p className="mt-1.5 text-muted">
         In{' '}
-        <code className="rounded-[5px] bg-fg/[0.07] px-1.5 py-0.5 text-[13px] text-fg">src/legalConfig.ts</code> stehen
-        noch Platzhalter (u. a. Nachname, Anschrift, E-Mail-Adresse und Telefonnummer). Ersetze sie vor der
-        Veröffentlichung durch die echten Angaben der Anbieterin. Erst danach sind Impressum, Datenschutzerklärung,
-        AGB und Cookie-Hinweis vollständig.
+        <code className="rounded-[5px] bg-fg/[0.07] px-1.5 py-0.5 text-[13px] text-fg">src/legalConfig.ts</code> fehlen
+        noch: {missing.join(', ')}. Ergänze sie vor der Veröffentlichung durch die echten Angaben der Anbieterin. Erst
+        danach sind Impressum, Datenschutzerklärung, AGB und Cookie-Hinweis vollständig.
       </p>
     </div>
   )

@@ -1,18 +1,19 @@
 // Single source of truth for the mandatory German legal details.
 //
-// IMPORTANT: Replace every value in square brackets with the real information
-// of the provider before the site is published. While placeholders remain,
-// all legal pages show a visible notice at the top.
+// Values in square brackets are placeholders. While a mandatory value is
+// missing, all legal pages show a visible draft notice.
 
 export const legalConfig = {
   brand: 'Herzfaden',
   ownerFirstName: 'Fatima',
-  ownerLastName: '[Nachname]',
-  street: '[Straße und Hausnummer]',
-  city: '[PLZ Ort]',
+  ownerLastName: 'Mrizaq',
+  street: 'Anne-Frank-Straße 3',
+  city: '49170 Hagen a.T.W.',
   country: 'Deutschland',
   email: '[E-Mail-Adresse]',
-  phone: '[Telefonnummer]',
+  // Optional: an email address is enough for fast electronic contact, so the
+  // phone number can stay private. Leave empty to hide it on all legal pages.
+  phone: '',
   // Only fill this if a VAT ID exists (e.g. "DE123456789"); otherwise leave empty.
   vatId: '',
   // true = Kleinunternehmerin under § 19 UStG (no VAT shown).
@@ -22,17 +23,19 @@ export const legalConfig = {
   updated: 'Dezember 2026',
 } as const
 
-const placeholderFields = (): string[] => [
-  legalConfig.ownerLastName,
-  legalConfig.street,
-  legalConfig.city,
-  legalConfig.email,
-  legalConfig.phone,
+const mandatoryFields: Array<[string, string]> = [
+  ['Nachname', legalConfig.ownerLastName],
+  ['Anschrift', `${legalConfig.street} ${legalConfig.city}`],
+  ['E-Mail-Adresse', legalConfig.email],
 ]
+
+export function openLegalPlaceholders(): string[] {
+  return mandatoryFields.filter(([, value]) => /[[\]]/.test(value)).map(([label]) => label)
+}
 
 export function hasOpenLegalPlaceholders(): boolean {
   if (!legalConfig.draftCheckEnabled) return false
-  return placeholderFields().some((value) => /[[\]]/.test(value))
+  return openLegalPlaceholders().length > 0
 }
 
 export function legalAddressLines(): string[] {

@@ -94,11 +94,12 @@ Damit wird die Zusage aus der Datenschutzerklärung technisch abgesichert.
 
 ## Vor dem öffentlichen Teilen unbedingt erledigen
 
-1. **Pflichtangaben in `src/legalConfig.ts` eintragen:** Nachname, Straße und
-   Hausnummer, PLZ und Ort, E-Mail-Adresse und Telefonnummer von Fatima.
-   Solange Platzhalter in eckigen Klammern stehen, zeigen die Rechtsseiten
-   einen gelben Warnhinweis. Ein Impressum mit Platzhaltern ist nicht
-   rechtskonform (§ 5 DDG).
+1. **Pflichtangaben in `src/legalConfig.ts` vollständig machen:** Name und
+   Anschrift von Fatima sind eingetragen, die E-Mail-Adresse fehlt noch.
+   Die Telefonnummer ist optional; bleibt `phone` leer, wird sie auf den
+   Rechtsseiten nicht angezeigt. Solange ein Pflichtfeld als Platzhalter in
+   eckigen Klammern steht, zeigen die Rechtsseiten einen gelben Warnhinweis.
+   Ein Impressum mit Platzhaltern ist nicht rechtskonform (§ 5 DDG).
 2. **Umsatzsteuer prüfen:** `smallBusinessUnderSection19` ist auf `true`
    (Kleinunternehmerin nach § 19 UStG) gestellt. Wenn Fatima Umsatzsteuer
    berechnet, auf `false` setzen; Preise und Texte passen sich an. Eine
